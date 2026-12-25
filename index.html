@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קריית שמונה בתלת־ממד</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="מפה תלת־ממדית של כל קריית שמונה">
+<style>
+:root{color-scheme:light;--ink:#1d2a26;--mut:#5b6963;--line:#d8ddd6;--bg:#fbfbf8;--acc:#1f5c4a;--hot:#a93f29;--r:6px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#c9d8e2;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+#stage,#stage canvas{position:fixed;inset:0;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+.lb{position:absolute;top:0;left:0;display:none;pointer-events:auto;direction:rtl;white-space:nowrap;font-size:13px;font-weight:600;line-height:20px;padding:0 7px;background:var(--bg);border-radius:4px;border-bottom:2px solid var(--acc)}
+.lb.on{background:var(--hot);color:#fff;border-color:#fff;z-index:2}
+#panel{position:fixed;inset-block:14px;right:14px;width:318px;display:flex;flex-direction:column;background:var(--bg);border-radius:10px;overflow:hidden;transform:translateX(calc(100% + 20px));visibility:hidden;transition:transform .25s ease,visibility .25s}
+.open #panel{transform:none;visibility:visible}
+#panel header{padding:16px 18px 12px}
+h1{font-size:23px;line-height:1.2;margin:0 0 3px;font-weight:700}
+header p{margin:0;color:var(--mut);font-size:13px}
+.sec{padding:0 18px 12px}
+#q{width:100%;height:40px;padding:0 12px;border:1px solid #aab4ac;border-radius:var(--r);background:#fff}
+#q::placeholder{color:#66736d}
+#cats{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:var(--r);padding:3px 8px;font-size:13px;color:var(--mut);background:#fff}
+.chip i{font-style:normal;margin-inline-start:5px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:#e2ece6;border-color:var(--acc);color:var(--ink)}
+#list{list-style:none;margin:0;padding:0 10px 8px;overflow:auto;flex:1;min-height:80px;border-top:1px solid var(--line)}
+#list button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;padding:8px;border-radius:var(--r)}
+#list button:hover{background:#eaf0eb}
+#list small{color:var(--mut);white-space:nowrap}
+.none{padding:14px 8px;color:var(--mut)}
+#panel footer{border-top:1px solid var(--line);padding:9px 18px;font-size:12.5px;color:var(--mut)}
+#about{color:var(--acc);text-decoration:underline;font-size:13px}
+#bar{position:fixed;left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 360px)}
+.grp{display:flex;background:var(--bg);border-radius:var(--r);overflow:hidden}
+.grp button{height:38px;padding:0 13px;font-size:14px;white-space:nowrap}
+.grp button+button{border-inline-start:1px solid var(--line)}
+.grp button:hover{background:#eaf0eb}
+.grp [aria-pressed=true]{background:var(--acc);color:#fff}
+.grp [aria-pressed=true]:hover{background:var(--acc)}
+#north i{display:inline-block;font-style:normal;font-weight:700}
+#info{position:fixed;left:14px;bottom:38px;background:var(--bg);border-radius:8px;padding:11px 14px;display:flex;gap:12px;align-items:center;max-width:min(340px,calc(100vw - 28px))}
+#info b{display:block;font-size:16px}#info span{color:var(--mut);font-size:13px}
+#x{width:32px;height:32px;border-radius:var(--r);font-size:18px}#x:hover{background:#eaf0eb}
+#editor{position:fixed;left:14px;bottom:52px;width:min(300px,calc(100vw - 28px));background:var(--bg);border-radius:8px;padding:12px 14px}
+.eh{display:flex;justify-content:space-between;align-items:center}#ed-x{width:32px;height:32px;font-size:18px;border-radius:var(--r)}#editor p{margin:4px 0;color:var(--mut);font-size:13px}
+#ed-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}#ed-row>button{width:40px;height:40px;border:1px solid #aab4ac;border-radius:var(--r);font-size:20px;background:#fff}#ed-row span b{font-size:20px;font-variant-numeric:tabular-nums}#ed-row small{color:var(--mut)}
+#ed-all{width:100%;min-height:40px;border:1px solid var(--acc);border-radius:var(--r);color:var(--acc);background:#fff;margin-bottom:4px}#ed-all[hidden]{display:none}
+.ef{display:flex;gap:14px}.ef button{color:var(--acc);text-decoration:underline;font-size:13px}.ef button:disabled{color:#7c8781;text-decoration:none;cursor:default}
+#credit{position:fixed;left:14px;max-width:calc(100vw - 370px);bottom:8px;font-size:11.5px;color:#1d2a26;background:#fbfbf8d9;padding:1px 6px;border-radius:3px;direction:ltr}
+#note{position:fixed;left:50%;top:68px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:var(--r);max-width:90vw}
+#dash,#pad{display:none}
+.drive #dash{display:block;position:fixed;left:14px;bottom:52px;background:var(--bg);border-radius:8px;padding:10px 16px}
+.drive #info{display:none}
+#speed{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#dash p{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+#menu{display:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#e4ebe6;z-index:9}
+#load b{font-size:30px}#load span{color:var(--mut)}
+dialog{max-height:86vh;overflow:auto;border:0;border-radius:10px;padding:22px 24px;max-width:520px;color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:#1d2a2680}
+dialog h2{margin:0 0 8px;font-size:20px}dialog h3{margin:14px 0 2px;font-size:15px}dialog p{margin:0}
+dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;border-radius:var(--r)}
+@media(max-width:759px){
+ #menu{display:block}#panel{inset:auto 0 0 0;width:auto;height:62vh;border-radius:12px 12px 0 0;transform:translateY(102%);z-index:4}
+ #bar{max-width:calc(100vw - 28px);gap:6px}.grp button{padding:0 9px;font-size:13px}
+ #credit{font-size:10px;max-width:calc(100vw - 28px)}
+}
+@media(pointer:coarse){.grp button{height:42px}#x,#ed-x{width:44px;height:44px}#q{font-size:16px;height:44px}#dash p{display:none}.drive #pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;position:fixed;right:14px;bottom:40px;direction:ltr}#pad button{height:52px;background:var(--bg);border-radius:8px;font-size:20px;touch-action:none}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div><div id="labels"></div>
+<nav id="bar" aria-label="תצוגה">
+ <div class="grp" id="menu-g"><button id="menu" aria-expanded="false">מקומות</button><button id="home">כל העיר</button><button id="tour" aria-pressed="false">סיור אוטומטי</button><button id="north" aria-label="סיבוב לצפון"><i>↑</i> צפון</button></div>
+ <div class="grp"><button data-nav="fly">ריחוף</button><button data-nav="drive">נסיעה</button></div>
+ <div class="grp"><button data-time="day">יום</button><button data-time="dusk">שקיעה</button><button data-time="night">לילה</button></div>
+ <div class="grp"><button data-ground="sat">צילום לוויין</button><button data-ground="map">מפה מצוירת</button></div>
+ <div class="grp"><button id="lbl" aria-pressed="true">שמות</button><button id="edit" aria-pressed="false">תיקון גובה</button></div>
+</nav>
+<aside id="panel" aria-label="מקומות בעיר">
+ <header><h1>קריית שמונה</h1><p id="stats"></p></header>
+ <div class="sec"><input id="q" type="search" placeholder="חיפוש מקום או רחוב" aria-label="חיפוש מקום או רחוב"></div>
+ <div class="sec" id="cats"></div>
+ <ul id="list"></ul>
+ <footer>נתוני מפה: <span id="date"></span> · <button id="about">מה מדויק ומה משוער</button></footer>
+</aside>
+<div id="info" hidden><div><b></b><span></span></div><button id="x" aria-label="סגירה">×</button></div>
+<section id="editor" aria-label="תיקון גובה" hidden><div class="eh"><b>תיקון גובה בניין</b><button id="ed-x" aria-label="סגירה">×</button></div><p id="ed-pick">לחצו על בניין כדי לשנות את מספר הקומות.</p><div id="ed-row" hidden><button id="dn" aria-label="קומה פחות">−</button><span><b id="fl">1</b> קומות</span><button id="up" aria-label="עוד קומה">+</button><small id="ed-src"></small></div><button id="ed-all" hidden></button><p id="ed-n"></p><div class="ef"><button id="ed-save">העתקת התיקונים</button><button id="ed-reset">מחיקת הכול</button></div></section>
+<div id="dash"><span id="speed">0</span> קמ״ש<p>חצים או WASD לנסיעה, רווח לבלימה</p></div>
+<div id="pad"><span></span><button data-k="ArrowUp" aria-label="קדימה">▲</button><span></span><button data-k="ArrowLeft" aria-label="שמאלה">◀</button><button data-k="ArrowDown" aria-label="אחורה">▼</button><button data-k="ArrowRight" aria-label="ימינה">▶</button></div>
+<div id="credit">© OpenStreetMap contributors · Overture Maps · Copernicus DEM/Sentinel-2 · ESA WorldCover · GlobalBuildingAtlas (CC BY-NC 4.0)<span id="esri"> · Imagery: Esri, Vantor, Earthstar Geographics</span></div>
+<div id="note" role="status" hidden></div>
+<dialog id="dlg"><h2>מה מדויק ומה משוער</h2>
+<h3>לפי נתונים אמיתיים</h3><p>מיקום הרחובות, צורת המבנים מלמעלה, שמות המקומות, צילום הלוויין וצורת ההרים.</p>
+<h3>משוער</h3><p>גובה כמעט כל המבנים: הוא ידוע ב־27 מתוך כ־6,650, ועוד 31 קיבלו את הגובה של בניין זהה בעיר. השאר הערכה לפי סוג הבניין ומיפוי גבהים עולמי לא מדויק. אפשר לתקן בכפתור ״תיקון גובה״. משוערים גם חלונות וחזיתות, סוג הגג, מיקום העצים הבודדים ורוחב חלק מהרחובות. שיפועים קטנים ברחובות מקורבים, כי נתוני הגובה הם ברזולוציה של 30 מטר.</p>
+<div id="nosat" hidden><h3>צילום הלוויין בקישור הזה</h3><p>הצילום המפורט של Esri לא נטען כאן, ולכן מוצגת מפה מצוירת. ״צילום כללי״ הוא צילום Sentinel-2 ברזולוציה של 10 מטר, ולכן הוא מטושטש מקרוב.</p></div>
+<h3>להמחשה בלבד</h3><p>גדרות, מכוניות חונות, פנסי רחוב, מצבות, מתקני משחקים וצבעי אבני שפה הונחו לפי כללים, ולא לפי תיעוד של כל רחוב. חצר תל חי, האריה השואג, המסגד הישן, האצטדיון, התחנה המרכזית, בניין העירייה, פסל משה, האנדרטאות בתל חי ובכפר גלעדי וחדר האוכל הישן עוצבו לפי תמונות מ־Wikimedia Commons, במידות מקורבות. חלק מהתמונות ישנות.</p>
+<h3>תאריכים</h3><p>צילום הלוויין המפורט במרכז העיר הוא מאוקטובר 2024. שינויים חדשים יותר, כולל נזקים ושיקום, עשויים להיות חסרים.</p>
+<form method="dialog"><button>סגירה</button></form></dialog>
+<div id="load"><b>קריית שמונה</b><span>טוען נתונים</span></div>
+<script>
+Promise.all([0,1,2,3,4].map(i=>fetch('data'+i+'.bin?mt30wc').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})))
+.then(p=>new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('gzip'))).json())
+.then(d=>{window.KS=d;const s=document.createElement('script');s.src='app.js?pluu1d';document.body.append(s)})
+.catch(()=>{document.querySelector("#load span").textContent="הטעינה נכשלה. בדקו את החיבור לאינטרנט ורעננו את הדף."});
+</script>
+</body>
+</html>
