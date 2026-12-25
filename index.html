@@ -54,6 +54,7 @@ header p{margin:0;color:var(--mut);font-size:13px}
 #ed-all{width:100%;min-height:40px;border:1px solid var(--acc);border-radius:var(--r);color:var(--acc);background:#fff;margin-bottom:4px}#ed-all[hidden]{display:none}
 .ef{display:flex;gap:14px}.ef button{color:var(--acc);text-decoration:underline;font-size:13px}.ef button:disabled{color:#7c8781;text-decoration:none;cursor:default}
 #credit{position:fixed;left:14px;max-width:calc(100vw - 370px);bottom:8px;font-size:11.5px;color:#1d2a26;background:#fbfbf8d9;padding:1px 6px;border-radius:3px;direction:ltr}
+#hq{position:fixed;left:50%;top:112px;transform:translateX(-50%);background:#17332be6;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none;z-index:2;white-space:nowrap}@media(max-width:759px){#hq{top:116px}}
 #note{position:fixed;left:50%;top:68px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:var(--r);max-width:90vw}
 #drive,#more,#p-x{display:none}
 .drive #info,.drive #menu-g,.drive #g-edit #edit{display:none}
@@ -154,6 +155,7 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
  <div id="zone" aria-label="ג׳ויסטיק: הטיה לצדדים, קדימה לגז, אחורה לבלם"><div id="stick"><i></i></div></div><button id="brk">בלם</button><button id="gas">גז</button>
 </div>
 <div id="credit">© OpenStreetMap contributors · Overture Maps · Copernicus DEM/Sentinel-2 · ESA WorldCover · GlobalBuildingAtlas (CC BY-NC 4.0)<span id="esri"> · Imagery: Esri, Vantor, Earthstar Geographics</span></div>
+<div id="hq" role="status" hidden></div>
 <div id="note" role="status" hidden></div>
 <dialog id="dlg"><h2>מה מדויק ומה משוער</h2>
 <h3>לפי נתונים אמיתיים</h3><p>מיקום הרחובות, צורת המבנים מלמעלה, שמות המקומות, צילום הלוויין וצורת ההרים.</p>
@@ -169,7 +171,7 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
 window.KSA={"car.bin":"d0412c","fc.webp":"1oova19","fn.webp":"172n0px","lf.webp":"n6jqqd","sky_day.webp":"rnxstw","sky_dusk.webp":"v238hc","tc0.webp":"11uockn","tc1.webp":"1b4mt3d","tm.webp":"k7ysfl","tn0.webp":"jo305b","tn1.webp":"f9twh4","tr.webp":"ihwfp1","trees.bin":"1xnccw2"};
 Promise.all([0,1,2,3,4].map(i=>fetch('data'+i+'.bin?mt30wc').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})))
 .then(p=>new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('gzip'))).json())
-.then(d=>{window.KS=d;const s=document.createElement('script');s.src='app.js?1mme7by';document.body.append(s)})
+.then(d=>{window.KS=d;const s=document.createElement('script');s.src='app.js?16drfsl';document.body.append(s)})
 .catch(()=>{document.querySelector("#load span").textContent="הטעינה נכשלה. בדקו את החיבור לאינטרנט ורעננו את הדף."});
 </script>
 </body>
