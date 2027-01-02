@@ -6,9 +6,7 @@
 <title>קריית שמונה בתלת־ממד</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="מפה תלת־ממדית של כל קריית שמונה">
-<link rel="preload" as="script" href="app.js?wamnll">
-<link rel="preload" as="image" href="a/bg.webp?92wq97">
-<link rel="preload" as="image" href="a/far.webp?1pavpf6">
+<link rel="preload" as="script" href="app.js?9e2908">
 <style>
 :root{color-scheme:light;--ink:#1d2a26;--mut:#5b6963;--line:#d8ddd6;--bg:#fbfbf8;--acc:#1f5c4a;--hot:#a93f29;--r:6px}
 *{box-sizing:border-box}
@@ -190,7 +188,7 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
 <div id="load"><b>קריית שמונה</b><span>טוען נתונים</span></div>
 <script>
 window.KSA={"bg.webp":"92wq97","car2.bin":"1vlultr","far.webp":"1pavpf6","fc.webp":"1oova19","fn.webp":"172n0px","lf.webp":"n6jqqd","sky_day.webp":"rnxstw","sky_dusk.webp":"v238hc","s_fc.webp":"hjmuhn","s_fn.webp":"1t515h0","s_lf.webp":"eb2oi5","s_tc0.webp":"1ubazxx","s_tc1.webp":"149g2o4","s_td0.webp":"1naegux","s_td1.webp":"1g6fi8f","s_tm.webp":"1x786k6","s_tn0.webp":"gukk7o","s_tn1.webp":"1jqjqx9","s_tr.webp":"1nghwhi","tc0.webp":"11uockn","tc1.webp":"1b4mt3d","td0.webp":"1nevk3v","td1.webp":"vtaxs7","tm.webp":"k7ysfl","tn0.webp":"jo305b","tn1.webp":"f9twh4","tr.webp":"ihwfp1","trees.bin":"1xnccw2"};
-{const el=document.querySelector("#load span"),all=638098;let got=0;
+{const el=document.querySelector("#load span"),all=647006;let got=0;
 const part=async u=>{for(let t=0;;t++){let n=0;try{const r=await fetch(u);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),p=[];for(;;){const{done,value}=await rd.read();if(done)return new Blob(p);p.push(value);n+=value.length;got+=value.length;el.textContent="טוען את העיר "+Math.min(99,Math.round(got/all*100))+"%"}}catch(e){got-=n;if(t>1)throw e;await new Promise(r=>setTimeout(r,1200))}}};
 function unpack(buf) {
   const u = new Uint8Array(buf), n = new DataView(buf).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))); let at = 4 + n;
@@ -202,8 +200,8 @@ function unpack(buf) {
   J.h = grid(J.h); J.hz.h = grid(J.hz.h); const X = col(J.xz[0]), Z = col(J.xz[1]); delete J.xz; let p = 0, px = 0, pz = 0; const line = n => { const a = []; while (n--) a.push(px += X[p], pz += Z[p++]); return a; };
   for (const b of J.b) { b[4] = line(b[4]); b[5] = b[5].map(line); } for (const r of J.r) r[7] = line(r[7]); for (const a of J.a) { a[2] = line(a[2]); a[3] = a[3].map(line); } for (const s of J.st) s[2] = line(s[2]); J.pw = J.pw.map(line); J.cb = J.cb.map(line); return J;
 }
-Promise.all(["city0.bin?1f03p0t","city1.bin?1f03p0t"].map(part)).then(p=>new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(b=>{window.KS=unpack(b);el.textContent="בונה את העיר";const s=document.createElement('script');s.src='app.js?wamnll';s.onerror=()=>{el.textContent="הטעינה נכשלה. רעננו את הדף."};document.body.append(s)}).catch(()=>{el.textContent="הטעינה נכשלה. בדקו את החיבור לאינטרנט ורעננו את הדף."});}
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage(["city0.bin?1f03p0t","city1.bin?1f03p0t","app.js?wamnll","a/bg.webp?92wq97","a/car2.bin?1vlultr","a/far.webp?1pavpf6","a/fc.webp?1oova19","a/fn.webp?172n0px","a/lf.webp?n6jqqd","a/sky_day.webp?rnxstw","a/sky_dusk.webp?v238hc","a/s_fc.webp?hjmuhn","a/s_fn.webp?1t515h0","a/s_lf.webp?eb2oi5","a/s_tc0.webp?1ubazxx","a/s_tc1.webp?149g2o4","a/s_td0.webp?1naegux","a/s_td1.webp?1g6fi8f","a/s_tm.webp?1x786k6","a/s_tn0.webp?gukk7o","a/s_tn1.webp?1jqjqx9","a/s_tr.webp?1nghwhi","a/tc0.webp?11uockn","a/tc1.webp?1b4mt3d","a/td0.webp?1nevk3v","a/td1.webp?vtaxs7","a/tm.webp?k7ysfl","a/tn0.webp?jo305b","a/tn1.webp?f9twh4","a/tr.webp?ihwfp1","a/trees.bin?1xnccw2"])).catch(()=>{}));
+Promise.all(["city0.bin?119ae5g","city1.bin?119ae5g"].map(part)).then(p=>new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(b=>{window.KS=unpack(b);el.textContent="בונה את העיר";const s=document.createElement('script');s.src='app.js?9e2908';s.onerror=()=>{el.textContent="הטעינה נכשלה. רעננו את הדף."};document.body.append(s)}).catch(()=>{el.textContent="הטעינה נכשלה. בדקו את החיבור לאינטרנט ורעננו את הדף."});}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage(["city0.bin?119ae5g","city1.bin?119ae5g","app.js?9e2908","a/bg.webp?92wq97","a/car2.bin?1vlultr","a/far.webp?1pavpf6","a/fc.webp?1oova19","a/fn.webp?172n0px","a/lf.webp?n6jqqd","a/sky_day.webp?rnxstw","a/sky_dusk.webp?v238hc","a/s_fc.webp?hjmuhn","a/s_fn.webp?1t515h0","a/s_lf.webp?eb2oi5","a/s_tc0.webp?1ubazxx","a/s_tc1.webp?149g2o4","a/s_td0.webp?1naegux","a/s_td1.webp?1g6fi8f","a/s_tm.webp?1x786k6","a/s_tn0.webp?gukk7o","a/s_tn1.webp?1jqjqx9","a/s_tr.webp?1nghwhi","a/tc0.webp?11uockn","a/tc1.webp?1b4mt3d","a/td0.webp?1nevk3v","a/td1.webp?vtaxs7","a/tm.webp?k7ysfl","a/tn0.webp?jo305b","a/tn1.webp?f9twh4","a/tr.webp?ihwfp1","a/trees.bin?1xnccw2"])).catch(()=>{}));
 </script>
 </body>
 </html>
