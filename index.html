@@ -60,7 +60,7 @@ header p{margin:0;color:var(--mut);font-size:13px}
 .drive #info,.drive #menu-g,.drive #g-edit #edit{display:none}
 .drive #drive{display:block}
 #drive{position:fixed;inset:0;pointer-events:none;z-index:1;--glass:#fbfbf8f2;--sh:0 2px 14px #10201a40;user-select:none;-webkit-user-select:none}
-#drive button,#zone,#gas,#brk{pointer-events:auto}
+#drive button,#zone{pointer-events:auto}
 #route{position:absolute;top:14px;right:14px;width:min(370px,calc(100vw - 28px));background:#17332b;color:#fff;border-radius:16px;box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-columns:78px 1fr 44px;align-items:center}
 #route svg{width:58px;height:66px;margin:8px auto;display:block;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 #route div b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -74,17 +74,25 @@ header p{margin:0;color:var(--mut);font-size:13px}
 #voice[aria-pressed=true]{background:var(--acc);color:#fff}
 @media(max-width:760px){#chips{gap:6px}#chips button{padding:0 12px;font-size:14px;white-space:nowrap}#route[hidden]~#chips #voice{display:none}}
 #mini{position:absolute;right:14px;bottom:20px;width:170px;height:170px;border-radius:50%;border:4px solid var(--bg);box-shadow:var(--sh);background:#e8ebe2}
-#gauge{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;direction:ltr;background:var(--glass);border-radius:34px;padding:7px 9px 7px 20px;box-shadow:var(--sh)}
-#speed{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:2ch;text-align:right}
-#gauge small{font-size:12px;color:var(--mut);margin-inline-start:-6px}
-#limit{width:46px;height:46px;border-radius:50%;border:5px solid #c62f22;background:#fff;display:grid;place-content:center;font-weight:700;font-size:18px}
-.over #speed{color:#c62f22}
-#street{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#1c4f9c;color:#fff;border:2px solid #fff;outline:1px solid #1c4f9c;font-weight:700;font-size:17px;padding:3px 16px;border-radius:5px;white-space:nowrap;box-shadow:var(--sh)}
+#gauge{position:absolute;right:248px;bottom:14px;width:156px;height:140px;direction:ltr;color:#fff;text-align:center;text-shadow:0 1px 3px #0a1411}
+#gauge::before{content:"";position:absolute;inset:0 8px 0 8px;border-radius:50%;background:#0d1a16b3}
+#gauge svg{position:absolute;inset:0;width:156px;height:156px;fill:none;stroke-linecap:round}
+#gauge .tk{stroke:#ffffff2e;stroke-width:7}#gauge .n{stroke-width:4}
+#rpm{stroke:#f4f1e6;stroke-width:7;stroke-dasharray:100;stroke-dashoffset:100}#nos{stroke:#3fb6ff;stroke-width:4;stroke-dasharray:100;stroke-dashoffset:40}#nos.on{stroke:#c8efff;stroke-width:6}
+#speed{position:absolute;left:0;right:0;top:46px;font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#gauge small{position:absolute;left:0;right:0;top:91px;font-size:12px;color:#dfe8e3}
+#gear{position:absolute;left:0;right:0;bottom:4px;font-size:19px;line-height:1;color:#ffd35c}
+#limit{position:absolute;left:-36px;bottom:10px;width:44px;height:44px;border-radius:50%;border:5px solid #c62f22;background:#fff;color:#1d2a26;text-shadow:none;display:grid;place-content:center;font-weight:700;font-size:17px}
+#keys{transition:opacity 1s}.calm #keys{opacity:0}
+#drift{position:absolute;left:50%;top:17%;transform:translate(-50%,-10px) scale(.9);opacity:0;transition:opacity .2s,transform .2s;color:#ffd35c;font-size:clamp(22px,4.4vw,34px);font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 2px 5px #0c1a15,0 0 20px #0c1a15aa;white-space:nowrap}#drift.on{opacity:1;transform:translate(-50%,0)}
+#tools{position:absolute;left:14px;bottom:64px;display:flex;gap:6px}#tools button{height:38px;padding:0 12px;border-radius:19px;background:#0d1a16b3;color:#fff;font-size:13.5px;font-weight:600}#tools button:hover{background:#0d1a16e6}#snd[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.over #speed{color:#ff8a70}
+#street{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#1c4f9c;color:#fff;border:2px solid #fff;outline:1px solid #1c4f9c;font-weight:700;font-size:17px;padding:3px 16px;border-radius:5px;white-space:nowrap;box-shadow:var(--sh)}
 #banner{position:absolute;left:50%;top:26%;transform:translate(-50%,8px);text-align:center;color:#fff;opacity:0;transition:opacity .5s,transform .5s;text-shadow:0 2px 4px #0c1a15,0 0 26px #0c1a15cc;white-space:nowrap}
 #banner.on{opacity:1;transform:translate(-50%,0)}
 #banner small{display:block;font-size:17px;font-weight:600}#banner b{font-size:clamp(28px,6vw,46px);line-height:1.15}
-#keys{position:absolute;left:14px;bottom:36px;margin:0;font-size:13px;color:#fff;text-shadow:0 1px 3px #0c1a15,0 0 8px #0c1a15}
-#zone,#gas,#brk{display:none;touch-action:none}
+#keys kbd{font:600 12px/1 "Segoe UI",Arial,sans-serif;background:#0d1a16b3;border-radius:4px;padding:2px 6px;margin-inline-start:7px}#keys{position:absolute;left:14px;bottom:28px;max-width:38vw;margin:0;font-size:13px;color:#fff;text-shadow:0 1px 3px #0c1a15,0 0 8px #0c1a15}
+#zone,#gas,#brk,#hnd,#bst{display:none;touch-action:none}
 .pin{position:absolute;top:0;left:0;display:none;text-align:center;direction:rtl;white-space:nowrap;color:#fff;padding-bottom:30px;text-shadow:0 1px 2px #0c1a15,0 0 4px #0c1a15,0 0 9px #0c1a15}
 .pin::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:28px;background:linear-gradient(#fff,#fff0)}
 .pin i{display:grid;place-content:center;width:36px;height:36px;margin:0 auto 1px;border-radius:50% 50% 50% 4px;transform:rotate(0);border:2.5px solid #fff;font-style:normal;font-size:17px;box-shadow:0 2px 8px #0c1a1566;text-shadow:none;font-weight:700}
@@ -102,14 +110,16 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
  #bar{max-width:calc(100vw - 28px);gap:6px}.grp button{padding:0 9px;font-size:13px}
  #credit{font-size:10px;max-width:calc(100vw - 28px)}
 }
+
+.drive #bar>.grp:not(.keep){display:none}.drive.more #bar>.grp:not(.keep):not(#menu-g){display:flex}body:not(.drive) #bar>.grp.wx{display:none}.drive #more{display:block}
 @media(max-width:759px){
- .drive #bar{left:10px;top:10px;right:10px}.drive #bar>.grp:not(.keep){display:none}.drive.more #bar>.grp:not(.keep):not(#menu-g){display:flex}.drive #more{display:block}
+ .drive #bar{left:10px;top:10px;right:10px}
  #route,#chips{right:10px;top:62px}#route{width:calc(100vw - 20px);grid-template-columns:66px 1fr 44px}#route div b{font-size:25px}#route svg{width:48px;height:54px}
  #route:not([hidden])~#chips{top:174px}#route:not([hidden])~#chips #stops{display:none}
  .more #route,.more #chips{visibility:hidden}
- #mini{width:104px;height:104px;right:10px;bottom:218px;border-width:3px}
- #street{bottom:218px;left:14px;transform:none;max-width:calc(100vw - 142px);overflow:hidden;text-overflow:ellipsis;font-size:15px}
- #gauge{left:14px;transform:none;bottom:256px;padding:4px 6px 4px 14px;gap:9px}#speed{font-size:30px}#limit{width:38px;height:38px;border-width:4px;font-size:15px}
+ #mini{width:104px;height:104px;right:10px;bottom:276px;border-width:3px}
+ #street{bottom:222px;left:14px;transform:none;max-width:calc(50vw - 20px);overflow:hidden;text-overflow:ellipsis;font-size:15px}
+ #limit{left:auto;right:-30px;bottom:auto;top:-4px}#gauge{left:4px;right:auto;bottom:250px;transform:scale(.78);transform-origin:left bottom}
  .open.drive #p-x{display:block}
 }
 #p-x{position:absolute;left:10px;top:10px;width:44px;height:44px;font-size:22px}.open.drive #p-x{display:block}#panel header{position:relative}
@@ -119,9 +129,10 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
  #stick{position:absolute;left:92px;top:104px;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;background:#10201a55;border:2px solid #ffffff8c}
  #stick::before{content:"";position:absolute;inset:12px;border-radius:50%;background:conic-gradient(#fff0 0 80deg,#ffffff30 80deg 100deg,#fff0 100deg 170deg,#ffffff30 170deg 190deg,#fff0 190deg 260deg,#ffffff30 260deg 280deg,#fff0 280deg 350deg,#ffffff30 350deg 360deg)}
  #stick i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--bg);box-shadow:0 3px 12px #10201a80}#stick.on{background:#10201a80}
- .drive #gas,.drive #brk{display:grid;place-content:center;position:absolute;color:#fff;font-weight:700;border:2px solid #ffffff8c;box-shadow:0 3px 12px #10201a55}
+ .drive #gas,.drive #brk,.drive #hnd,.drive #bst{display:grid;place-content:center;position:absolute;color:#fff;font-weight:700;border:2px solid #ffffff8c;box-shadow:0 3px 12px #10201a55}
  .drive #gas{right:16px;bottom:34px;width:86px;height:128px;border-radius:22px;background:#1f7a52d9;font-size:20px}.drive #brk{right:114px;bottom:34px;width:78px;height:84px;border-radius:20px;background:#a93b2bd9;font-size:17px}
- #gas.on,#brk.on{transform:scale(.95);filter:brightness(1.25)}
+ .drive #hnd{right:114px;bottom:130px;width:78px;height:54px;border-radius:18px;background:#8a6414d9;font-size:15px}.drive #bst{right:16px;bottom:174px;width:86px;height:54px;border-radius:18px;background:#1b6fa8d9;font-size:15px}#tools{left:auto;right:10px;bottom:238px}#tools #horn,#tools #wx,#tools #tod{display:none}#tools button{height:34px;padding:0 10px;font-size:12.5px}#keys{display:none}
+ #gas.on,#brk.on,#hnd.on,#bst.on{transform:scale(.95);filter:brightness(1.25)}
 }
 @media(pointer:coarse) and (min-width:760px){#mini{bottom:auto;top:66px;right:14px;width:120px;height:120px}#route:not([hidden])~#mini{top:196px}}
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
@@ -133,6 +144,7 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
  <div class="grp" id="menu-g"><button id="menu" aria-expanded="false">מקומות</button><button id="home">כל העיר</button><button id="tour" aria-pressed="false">סיור אוטומטי</button><button id="north" aria-label="סיבוב לצפון"><i>↑</i> צפון</button></div>
  <div class="grp keep"><button data-nav="fly">ריחוף</button><button data-nav="drive">נסיעה</button><button id="more" aria-expanded="false">תצוגה</button></div>
  <div class="grp"><button data-time="day">יום</button><button data-time="dusk">שקיעה</button><button data-time="night">לילה</button></div>
+ <div class="grp wx"><button data-weather="clear">בהיר</button><button data-weather="rain">גשם</button><button data-weather="fog">ערפל</button></div>
  <div class="grp"><button data-ground="sat">צילום לוויין</button><button data-ground="map">מפה מצוירת</button></div>
  <div class="grp" id="g-edit"><button id="lbl" aria-pressed="true">שמות</button><button id="edit" aria-pressed="false">תיקון גובה</button></div>
 </nav>
@@ -150,9 +162,11 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
  <div id="chips"><button id="dest">לאן נוסעים?</button><button id="stops">מסע בעיר <b></b></button><button id="sv" title="פותח את Google Street View בנקודה שבה עומד הרכב">מבט רחוב</button><button id="voice" aria-pressed="false" hidden>קול</button></div>
  <canvas id="mini" role="img" aria-label="מפה קטנה של הרחובות מסביב"></canvas>
  <div id="banner" role="status"><small></small><b></b></div>
- <div id="street"></div><div id="gauge"><span id="speed">0</span><small>קמ״ש</small><span id="limit">50</span></div>
- <p id="keys">חצים או WASD לנסיעה, רווח לבלימה</p>
- <div id="zone" aria-label="ג׳ויסטיק: הטיה לצדדים, קדימה לגז, אחורה לבלם"><div id="stick"><i></i></div></div><button id="brk">בלם</button><button id="gas">גז</button>
+ <div id="drift" role="status"></div>
+ <div id="street"></div><div id="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="tk" d="M26 94A48 48 0 1 1 94 94"/><path id="rpm" pathLength="100" d="M26 94A48 48 0 1 1 94 94"/><path class="tk n" d="M36 84A34 34 0 1 1 84 84"/><path id="nos" pathLength="100" d="M36 84A34 34 0 1 1 84 84"/></svg><span id="speed">0</span><small>קמ״ש</small><b id="gear" aria-label="הילוך">N</b><span id="limit">50</span></div>
+ <div id="tools"><button id="cam" title="החלפת מצלמה (C)">מצלמה</button><button id="paint" title="החלפת צבע הרכב (P)">צבע</button><button id="wx" title="בהיר, גשם, ערפל (T)">מזג אוויר</button><button id="tod" title="יום, שקיעה, לילה (N)">שעה</button><button id="snd" aria-pressed="true" title="סאונד (M)">סאונד</button><button id="rst" title="חזרה לכביש (R)">חזרה לכביש</button><button id="horn" title="צופר (H)">צופר</button></div>
+ <p id="keys"><kbd>WASD</kbd> נסיעה <kbd>רווח</kbd> בלם יד ודריפט <kbd>Shift</kbd> טורבו <kbd>C</kbd> מצלמה <kbd>R</kbd> חזרה לכביש <kbd>T</kbd> מזג אוויר <kbd>N</kbd> שעה. גרירה בעכבר מסובבת את המבט</p>
+ <div id="zone" aria-label="ג׳ויסטיק: הטיה לצדדים, קדימה לגז, אחורה לבלם"><div id="stick"><i></i></div></div><button id="hnd">דריפט</button><button id="bst">טורבו</button><button id="brk">בלם</button><button id="gas">גז</button>
 </div>
 <div id="credit">© OpenStreetMap contributors · Overture Maps · Copernicus DEM/Sentinel-2 · ESA WorldCover · GlobalBuildingAtlas (CC BY-NC 4.0)<span id="esri"> · Imagery: Esri, Vantor, Earthstar Geographics</span></div>
 <div id="hq" role="status" hidden></div>
@@ -161,17 +175,17 @@ dialog button{margin-top:18px;background:var(--acc);color:#fff;padding:8px 18px;
 <h3>לפי נתונים אמיתיים</h3><p>מיקום הרחובות, צורת המבנים מלמעלה, שמות המקומות, צילום הלוויין וצורת ההרים.</p>
 <h3>משוער</h3><p>גובה כמעט כל המבנים: הוא ידוע ב־27 מתוך כ־6,650, ועוד 31 קיבלו את הגובה של בניין זהה בעיר. השאר הערכה לפי סוג הבניין ומיפוי גבהים עולמי לא מדויק. אפשר לתקן בכפתור ״תיקון גובה״. משוערים גם חלונות וחזיתות, סוג הגג, מיקום העצים הבודדים ורוחב חלק מהרחובות. שיפועים קטנים ברחובות מקורבים, כי נתוני הגובה הם ברזולוציה של 30 מטר.</p>
 <div id="nosat" hidden><h3>צילום הלוויין בקישור הזה</h3><p>הצילום המפורט של Esri לא נטען כאן, ולכן מוצגת מפה מצוירת. ״צילום כללי״ הוא צילום Sentinel-2 ברזולוציה של 10 מטר, ולכן הוא מטושטש מקרוב.</p></div>
-<h3>להמחשה בלבד</h3><p>המכוניות הנוסעות, שער הכניסה לעיר, מראה השלטים, המרפסות והמזגנים. מהירות מותרת וזמן הגעה הם הערכה, והמסלול לא מכיר חסימות או תמרורים. גדרות, מכוניות חונות, פנסי רחוב, מצבות, מתקני משחקים וצבעי אבני שפה הונחו לפי כללים, ולא לפי תיעוד של כל רחוב. חצר תל חי, האריה השואג, המסגד הישן, האצטדיון, התחנה המרכזית, בניין העירייה, מצודת המשטרה, כביש 90 במרכז העיר, פסל משה, האנדרטאות בתל חי ובכפר גלעדי וחדר האוכל הישן, הטנקים הצבועים, בית החייל, השוק העירוני, הבניין המעוגל והחנויות ברחוב סלינגר, שני הקמפוסים של המכללה, בית ספר דנציגר, בית המדרש של ישיבת ההסדר, שער פארק בנצי, פסלי אי התנועה ורכבל מנרה עוצבו לפי תמונות מ־Wikimedia Commons, במידות מקורבות. מרפסות סגורות, אבן מסותתת ומעקות בשאר העיר עוצבו בסגנון שרואים בתמונות, ולא לפי כל בניין בנפרד. חלק מהתמונות ישנות.</p>
+<h3>להמחשה בלבד</h3><p>המכוניות הנוסעות, הולכי הרגל, שער הכניסה לעיר, מראה השלטים, המרפסות והמזגנים. מהירות מותרת וזמן הגעה הם הערכה, והמסלול לא מכיר חסימות או תמרורים. גדרות, מכוניות חונות, פנסי רחוב, מצבות, מתקני משחקים וצבעי אבני שפה הונחו לפי כללים, ולא לפי תיעוד של כל רחוב. חצר תל חי, האריה השואג, המסגד הישן, האצטדיון, התחנה המרכזית, בניין העירייה, מצודת המשטרה, כביש 90 במרכז העיר, פסל משה, האנדרטאות בתל חי ובכפר גלעדי וחדר האוכל הישן, הטנקים הצבועים, בית החייל, השוק העירוני, הבניין המעוגל והחנויות ברחוב סלינגר, שני הקמפוסים של המכללה, בית ספר דנציגר, בית המדרש של ישיבת ההסדר, שער פארק בנצי, פסלי אי התנועה ורכבל מנרה עוצבו לפי תמונות מ־Wikimedia Commons, במידות מקורבות. מרפסות סגורות, אבן מסותתת ומעקות בשאר העיר עוצבו בסגנון שרואים בתמונות, ולא לפי כל בניין בנפרד. חלק מהתמונות ישנות.</p>
 <h3>Google Street View</h3><p>״מבט רחוב״ במצב נסיעה פותח את הצילום של Google בנקודה שבה אתם עומדים. הצילומים עצמם לא הועתקו לכאן, כי תנאי השימוש של Google לא מתירים זאת.</p>
 <h3>קרדיטים</h3><p dir="ltr" style="text-align:left">Car: “CarConcept” © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick, CC BY 4.0, simplified and recoloured. Surface textures and skies: Poly Haven, CC0. Trees: ez-tree, MIT. Reference photos (Wikimedia Commons): Jotpe (CC BY-SA 4.0), Nizzan Cohen (CC BY 4.0), אריאל נייזנה, דוידי ורדי / PikiWiki (CC BY 2.5), Alexander Khanin (CC0), Drormiler, Ariesaada (CC BY-SA 4.0), Kenyh, Remi Jouan, Effib (CC BY-SA 3.0), Вячеслав Ребров (CC BY 3.0), בניא לביא, יוסי גולן, יואל פיקסלר, Oren Peles / PikiWiki, Avichai (CC BY 2.5), Gil Bar-On (Attribution).</p>
 <h3>תאריכים</h3><p>צילום הלוויין המפורט במרכז העיר הוא מאוקטובר 2024. שינויים חדשים יותר, כולל נזקים ושיקום, עשויים להיות חסרים.</p>
 <form method="dialog"><button>סגירה</button></form></dialog>
 <div id="load"><b>קריית שמונה</b><span>טוען נתונים</span></div>
 <script>
-window.KSA={"car.bin":"d0412c","fc.webp":"1oova19","fn.webp":"172n0px","lf.webp":"n6jqqd","sky_day.webp":"rnxstw","sky_dusk.webp":"v238hc","tc0.webp":"11uockn","tc1.webp":"1b4mt3d","tm.webp":"k7ysfl","tn0.webp":"jo305b","tn1.webp":"f9twh4","tr.webp":"ihwfp1","trees.bin":"1xnccw2"};
+window.KSA={"car.bin":"d0412c","fc.webp":"1oova19","fn.webp":"172n0px","lf.webp":"n6jqqd","sky_day.webp":"rnxstw","sky_dusk.webp":"v238hc","tc0.webp":"11uockn","tc1.webp":"1b4mt3d","td0.webp":"1nevk3v","td1.webp":"vtaxs7","tm.webp":"k7ysfl","tn0.webp":"jo305b","tn1.webp":"f9twh4","tr.webp":"ihwfp1","trees.bin":"1xnccw2"};
 Promise.all([0,1,2,3,4].map(i=>fetch('data'+i+'.bin?mt30wc').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})))
 .then(p=>new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('gzip'))).json())
-.then(d=>{window.KS=d;const s=document.createElement('script');s.src='app.js?onkevs';document.body.append(s)})
+.then(d=>{window.KS=d;const s=document.createElement('script');s.src='app.js?goxbx7';document.body.append(s)})
 .catch(()=>{document.querySelector("#load span").textContent="הטעינה נכשלה. בדקו את החיבור לאינטרנט ורעננו את הדף."});
 </script>
 </body>
